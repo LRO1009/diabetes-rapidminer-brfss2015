@@ -1,6 +1,4 @@
-# Datos (se descargan de Kaggle)
-csv/
-*.csv
+# Los CSV de csv/ SÍ van en el repositorio (ver README); los de RapidMiner no
 *.rmhdf5table
 
 # Entregables y material de cátedra

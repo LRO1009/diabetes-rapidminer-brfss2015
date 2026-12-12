@@ -1,0 +1,8 @@
+# Dependencias de la réplica en Python.
+# Probado con: Python 3.12, pandas 3.1, numpy 2.5, matplotlib 3.11, scikit-learn 1.10.
+# Los mínimos salen de la API usada (por ejemplo, boxplot(tick_labels=...) pide matplotlib >= 3.9).
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.9
+# Tope: kdd.py usa LogisticRegression(C=inf), que sklearn deja de aceptar en la 1.14.
+scikit-learn>=1.4,<1.14
