@@ -120,6 +120,10 @@ El experimento con los datasets binarios es exploratorio y no forma parte del mo
 - Los costos son supuestos, y los datos son autorreportados, incluida la clase.
 - El MetaCost de RapidMiner no reetiqueta ni reentrena como en el artículo original: entrena varios modelos con bootstrap, promedia sus probabilidades y elige la clase de menor costo esperado al predecir.
 
+## Licencia
+
+El código de este repositorio se publica con licencia [MIT](LICENSE) (© 2026 Luciano Olmos). Los datos de `csv/` no están incluidos en esa licencia: son del dataset de Teboul, publicado como CC0.
+
 ## Contacto
 
 Consultas o comentarios: olmosluciano9@gmail.com
