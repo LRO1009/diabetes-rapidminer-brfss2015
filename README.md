@@ -81,7 +81,7 @@ La elección de 21 atributos sobre 7 se confirmó con validación cruzada: 7,769
 | `python/` | `run_all.py` y `requirements.txt` |
 | [`Experimento_otros_datasets/`](Experimento_otros_datasets/README.md) | Réplica en Python, resultados y comparación entre datasets |
 | `scripts_figuras/` | Scripts de matplotlib y los pesos de atributos que usan |
-| `figuras/` | Figuras generadas por esos scripts |
+| `figuras/` | Figuras del proyecto, hechas con Python a partir de valores de RapidMiner y de los datos |
 | `csv/` | Datos |
 
 ## Cómo reproducirlo
