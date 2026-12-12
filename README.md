@@ -11,7 +11,7 @@ Este repositorio contiene los procesos de RapidMiner, los scripts y las figuras.
 - **Dataset:** [Diabetes Health Indicators](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset) (Teboul, 2021), derivado de la encuesta BRFSS 2015 del CDC de Estados Unidos. El trabajo usa el archivo `diabetes_012_health_indicators_BRFSS2015.csv`.
 - **Tamaño:** 253.680 filas y 22 columnas (la clase y 21 atributos), sin valores faltantes.
 - **Clase:** Sano 213.703 (84,2 %) · Diabético 35.346 (13,9 %) · Pre-diabético 4.631 (1,8 %).
-- **Los CSV están incluidos en la carpeta `csv/`** para poder reproducir el análisis sin descargar nada. Son los tres archivos del dataset original; el trabajo usa el de 3 clases (`012`) y el experimento aparte usa también los dos binarios. Los datos pertenecen a sus autores: citar a Teboul (2021) y al CDC (2015) y revisar la licencia indicada en la página de Kaggle antes de reutilizarlos.
+- **Los CSV están incluidos en la carpeta `csv/`** para poder reproducir el análisis sin descargar nada. Son los tres archivos del dataset original; el trabajo usa el de 3 clases (`012`) y el experimento aparte usa también los dos binarios. El dataset se publica en Kaggle con licencia **CC0: Public Domain**; si lo usás, conviene igualmente citar a Teboul (2021) y al CDC (2015).
 
 ## Enfoque
 
