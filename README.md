@@ -93,6 +93,10 @@ Este experimento es exploratorio y no forma parte del modelado entregado. Conclu
 - Los costos son supuestos, y los datos son autorreportados, incluida la clase.
 - El MetaCost de RapidMiner no reetiqueta ni reentrena como en el artículo original: entrena varios modelos con bootstrap, promedia sus probabilidades y elige la clase de menor costo esperado al predecir.
 
+## Contacto
+
+Consultas o comentarios: olmosluciano9@gmail.com
+
 ## Nota
 
 Parte del código y de los procesos se desarrolló con asistencia de Claude (Anthropic). Las decisiones y la validación de los resultados son del autor.
