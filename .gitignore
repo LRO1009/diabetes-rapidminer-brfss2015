@@ -1,7 +1,7 @@
-# Los CSV de csv/ SÍ van en el repositorio (ver README); los de RapidMiner no
+# Tablas binarias del repositorio de RapidMiner (se regeneran desde csv/)
 *.rmhdf5table
 
-# Entregables y material de cátedra
+# Documentos y video
 *.mp4
 *.pdf
 *.docx

@@ -1,4 +1,11 @@
+"""Figura: ranking de atributos por Information Gain y chi cuadrado.
+
+Los pesos salen del proceso 03_seleccion_atributos de RapidMiner y están en datos/.
+
+Uso: python scripts_figuras/pesos.py figuras
+"""
 import sys, re
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,9 +18,10 @@ def leer(path):
             rows.append((m.group(1), float(m.group(2))))
     return rows
 
-base = sys.argv[1]
-chi = leer(base + "/Pesos chi cuadrado.md")
-ig = leer(base + "/Pesos information gain.md")
+base = sys.argv[1]  # carpeta de salida
+datos = Path(__file__).resolve().parent / "datos"
+chi = leer(datos / "pesos_chi_cuadrado.md")
+ig = leer(datos / "pesos_information_gain.md")
 assert len(chi) == 21 and len(ig) == 21
 
 INK, MUTED, GRID = "#1f2933", "#6b7785", "#e3e7eb"
@@ -40,5 +48,5 @@ for ax, data, color, title in [
     ax.tick_params(colors=INK, length=0)
 fig.suptitle("Importancia de los 21 atributos según dos técnicas de selección", x=0.01, ha="left", fontsize=12, color=INK)
 fig.tight_layout(rect=(0, 0, 1, 0.96))
-fig.savefig(base + "/Pesos de atributos.png", facecolor="white")
+fig.savefig(base + "/pesos_atributos.png", facecolor="white")
 print("ok")

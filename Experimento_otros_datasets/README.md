@@ -1,14 +1,14 @@
-# ¿Habría salido mejor con otro dataset? (experimento en Python, 28-nov-2026)
+# ¿Cambia el resultado con otro dataset? Experimento en Python
 
 Experimento exploratorio. **No forma parte del modelado oficial del proyecto**, que está hecho en RapidMiner.
 
 ## Respuesta corta
-**No.** Los tres datasets separan igual de bien a los diabéticos (AUC ≈ 0,82). Cambian los números de la tabla, no la capacidad del modelo. El binario desbalanceado es **más fácil de explicar**, no mejor.
+**No de forma relevante.** Los tres datasets separan igual de bien a los diabéticos (AUC ≈ 0,82). Cambian los números de la tabla, no la capacidad del modelo. El binario desbalanceado es **más fácil de explicar**, no mejor.
 
 ## Cómo están armados
 | Dataset | Filas | Clases |
 |---|---|---|
-| 012 (el del proyecto) | 253.680 | 213.703 sanos, 4.631 pre, 35.346 diabéticos |
+| 012 (el principal) | 253.680 | 213.703 sanos, 4.631 pre, 35.346 diabéticos |
 | binary | 253.680 | 218.334 no diabéticos (**incluye los 4.631 pre**), 35.346 diabéticos |
 | 5050split | 70.692 | 35.346 y 35.346 |
 
@@ -75,4 +75,4 @@ Entre los dos binarios, el desbalanceado (**binary**) es preferible al 5050:
 Una sola corrida por configuración; pesos de atributos calculados antes de partir (igual que en el original); MetaCost reimplementado según el código publicado de RapidMiner.
 
 ## Archivos
-`scripts/kdd.py` (proceso completo), `scripts/comparar.py`. En cada carpeta: figuras 01 a 11 (EDA, pesos, curva de error, tabla, ROC, coeficientes, árbol) y `resultados.json` con todas las cifras y matrices.
+`scripts/kdd.py` (proceso completo) y `scripts/comparar.py` (comparación entre datasets). En cada carpeta: figuras 01 a 11 (EDA, pesos, curva de error, tabla, ROC, coeficientes, árbol) y `resultados.json` con todas las cifras y matrices.

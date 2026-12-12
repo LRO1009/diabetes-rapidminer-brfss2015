@@ -1,3 +1,7 @@
+"""Figuras del análisis exploratorio: distribución de la edad y matriz de correlación.
+
+Uso: python scripts_figuras/eda.py .      (raíz del repositorio; lee csv/ y escribe en figuras/)
+"""
 import sys
 import pandas as pd, numpy as np
 import matplotlib
@@ -7,7 +11,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 base = sys.argv[1]
 d = pd.read_csv(base + "/csv/diabetes_012_health_indicators_BRFSS2015.csv")
-out = base + "/Imagenes/"
+out = base + "/figuras/"
 INK, MUTED, GRID, BLUE = "#1f2933", "#6b7785", "#e3e7eb", "#2a6fdb"
 
 # ---- Histograma de Age (barras, 1 por categoria) ----
@@ -26,7 +30,7 @@ ax.set_ylim(0, 37000)
 ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.spines["bottom"].set_color(GRID); ax.tick_params(colors=MUTED, length=0)
-fig.tight_layout(); fig.savefig(out + "Histograma de Age.png", facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(out + "histograma_edad.png", facecolor="white"); plt.close(fig)
 
 # ---- Matriz de correlacion (Pearson) ----
 corr = d.corr(method="pearson")
@@ -49,7 +53,7 @@ cb.outline.set_visible(False)
 for s in ax.spines.values(): s.set_visible(False)
 ax.set_title("Matriz de correlación (atributos ordenados por su correlación con la clase)\nSe muestran los valores con |r| ≥ 0,25",
              loc="left", fontsize=11, color=INK)
-fig.tight_layout(); fig.savefig(out + "Matriz de correlacion.png", facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(out + "matriz_correlacion.png", facecolor="white"); plt.close(fig)
 
 # ---- resumen de texto ----
 print("Corr con la clase (Diabetes_012 como 0/1/2):")

@@ -1,3 +1,10 @@
+"""Figura: tasa de error y recall medio según la cantidad de atributos.
+
+Los valores salen del Log del proceso 03c_curva_error de RapidMiner
+(Information Gain + árbol de decisión + MetaCost).
+
+Uso: python scripts_figuras/curva.py figuras/curva_error_vs_atributos.png
+"""
 import sys
 import matplotlib
 matplotlib.use("Agg")

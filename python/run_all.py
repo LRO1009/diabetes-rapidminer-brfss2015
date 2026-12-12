@@ -4,7 +4,7 @@ Uso, parado en la raíz del repositorio:
 
     python python/run_all.py              # réplica del trabajo (dataset de 3 clases)
     python python/run_all.py --todo       # además, los dos datasets binarios y su comparación
-    python python/run_all.py --figuras    # además, las figuras del informe (Imagenes/)
+    python python/run_all.py --figuras    # además, las figuras de figuras/
 
 Los CSV se esperan en la carpeta csv/ (vienen incluidos en el repositorio).
 El trabajo oficial está hecho en RapidMiner; esto es una réplica en Python.
@@ -58,7 +58,7 @@ def resumen():
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--todo", action="store_true", help="también los datasets binarios y la comparación")
-    p.add_argument("--figuras", action="store_true", help="también las figuras del informe")
+    p.add_argument("--figuras", action="store_true", help="también las figuras de figuras/")
     a = p.parse_args()
 
     pedidos = ["ref012"] + (["binario", "balanceado"] if a.todo else [])
@@ -71,9 +71,9 @@ def main():
     if a.todo:
         correr([EXP / "scripts" / "comparar.py"], "Comparación entre datasets")
     if a.figuras:
-        correr([ROOT / "scripts_figuras" / "eda2.py", ROOT], "Figuras: edad y correlaciones")
-        correr([ROOT / "scripts_figuras" / "pesos.py", ROOT / "Imagenes"], "Figura: pesos de atributos")
-        correr([ROOT / "scripts_figuras" / "curva.py", ROOT / "Imagenes" / "Curva error vs atributos.png"],
+        correr([ROOT / "scripts_figuras" / "eda.py", ROOT], "Figuras: edad y correlaciones")
+        correr([ROOT / "scripts_figuras" / "pesos.py", ROOT / "figuras"], "Figura: pesos de atributos")
+        correr([ROOT / "scripts_figuras" / "curva.py", ROOT / "figuras" / "curva_error_vs_atributos.png"],
                "Figura: error vs número de atributos")
     resumen()
 
