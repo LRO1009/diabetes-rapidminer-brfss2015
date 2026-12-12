@@ -1,0 +1,752 @@
+{
+ "eda": {
+  "filas": 70692,
+  "clases": {
+   "No diabetico": 35346,
+   "Diabetico": 35346
+  },
+  "faltantes": 0,
+  "duplicados": 1635,
+  "BMI_min": 12.0,
+  "BMI_max": 98.0,
+  "BMI_mediana": {
+   "No diabetico": 27.0,
+   "Diabetico": 31.0
+  },
+  "HighBP_pct_diab": {
+   "0": 0.28327932598833444,
+   "1": 0.6679052018477606
+  },
+  "corr_clase": {
+   "GenHlth": 0.408,
+   "HighBP": 0.382,
+   "BMI": 0.293,
+   "HighChol": 0.289,
+   "Age": 0.279,
+   "DiffWalk": 0.273
+  },
+  "max_corr_atributos": {
+   "GenHlth-PhysHlth": 0.553,
+   "PhysHlth-DiffWalk": 0.488,
+   "GenHlth-DiffWalk": 0.477,
+   "Education-Income": 0.461
+  }
+ },
+ "pesos_IG": {
+  "GenHlth": 1.0,
+  "HighBP": 0.806,
+  "Age": 0.5,
+  "BMI": 0.484,
+  "HighChol": 0.456,
+  "DiffWalk": 0.412,
+  "Income": 0.297,
+  "PhysHlth": 0.276,
+  "HeartDiseaseorAttack": 0.249,
+  "Education": 0.162,
+  "PhysActivity": 0.134,
+  "Stroke": 0.086,
+  "CholCheck": 0.077,
+  "HvyAlcoholConsump": 0.047,
+  "MentHlth": 0.041,
+  "Smoker": 0.037,
+  "Veggies": 0.031,
+  "Fruits": 0.013,
+  "Sex": 0.008,
+  "NoDocbcCost": 0.006,
+  "AnyHealthcare": 0.0
+ },
+ "pesos_chi2": {
+  "GenHlth": 1.0,
+  "HighBP": 0.836,
+  "BMI": 0.5,
+  "Age": 0.497,
+  "HighChol": 0.479,
+  "DiffWalk": 0.425,
+  "Income": 0.311,
+  "PhysHlth": 0.288,
+  "HeartDiseaseorAttack": 0.255,
+  "Education": 0.171,
+  "PhysActivity": 0.142,
+  "Stroke": 0.088,
+  "CholCheck": 0.074,
+  "HvyAlcoholConsump": 0.049,
+  "MentHlth": 0.043,
+  "Smoker": 0.04,
+  "Veggies": 0.033,
+  "Fruits": 0.014,
+  "Sex": 0.008,
+  "NoDocbcCost": 0.007,
+  "AnyHealthcare": 0.0
+ },
+ "referencias": {
+  "siempre No diabetico": 50.0,
+  "siempre Diabetico": 10.0
+ },
+ "arbol_sin_costos": {
+  "accuracy": 0.7396265560165975,
+  "recall_medio": 0.7396265560165975,
+  "recall": {
+   "No diabetico": 0.6929460580912863,
+   "Diabetico": 0.7863070539419087
+  },
+  "precision": {
+   "No diabetico": 0.7643020594965675,
+   "Diabetico": 0.7191650853889943
+  },
+  "recall_diab": 0.7863070539419087,
+  "precision_diab": 0.7191650853889943,
+  "marcados_diab": 0.5466804979253111,
+  "costo": 13.755186721991702,
+  "matriz": [
+   [
+    7348,
+    2266
+   ],
+   [
+    3256,
+    8338
+   ]
+  ]
+ },
+ "curva": {
+  "21": {
+   "accuracy": 0.6665880799698227,
+   "recall_medio": 0.6665880799698227,
+   "recall": {
+    "No diabetico": 0.36533383628819316,
+    "Diabetico": 0.9678423236514523
+   },
+   "precision": {
+    "No diabetico": 0.9190984578884934,
+    "Diabetico": 0.6039545695286295
+   },
+   "recall_diab": 0.9678423236514523,
+   "precision_diab": 0.6039545695286295,
+   "marcados_diab": 0.8012542436816296,
+   "costo": 7.954545454545454,
+   "matriz": [
+    [
+     3874,
+     341
+    ],
+    [
+     6730,
+     10263
+    ]
+   ]
+  },
+  "15": {
+   "accuracy": 0.6651735194266315,
+   "recall_medio": 0.6651735194266315,
+   "recall": {
+    "No diabetico": 0.3625990192380234,
+    "Diabetico": 0.9677480196152395
+   },
+   "precision": {
+    "No diabetico": 0.9183186052065918,
+    "Diabetico": 0.6029022971623289
+   },
+   "recall_diab": 0.9677480196152395,
+   "precision_diab": 0.6029022971623289,
+   "marcados_diab": 0.8025745001886081,
+   "costo": 7.98660882685779,
+   "matriz": [
+    [
+     3845,
+     342
+    ],
+    [
+     6759,
+     10262
+    ]
+   ]
+  },
+  "10": {
+   "accuracy": 0.6661165597887589,
+   "recall_medio": 0.6661165597887589,
+   "recall": {
+    "No diabetico": 0.36788004526593737,
+    "Diabetico": 0.9643530743115806
+   },
+   "precision": {
+    "No diabetico": 0.9116616031783127,
+    "Diabetico": 0.6040522180873058
+   },
+   "recall_diab": 0.9643530743115806,
+   "precision_diab": 0.6040522180873058,
+   "marcados_diab": 0.7982365145228216,
+   "costo": 8.103545831761599,
+   "matriz": [
+    [
+     3901,
+     378
+    ],
+    [
+     6703,
+     10226
+    ]
+   ]
+  },
+  "7": {
+   "accuracy": 0.667248208223312,
+   "recall_medio": 0.667248208223312,
+   "recall": {
+    "No diabetico": 0.36948321388155414,
+    "Diabetico": 0.9650132025650698
+   },
+   "precision": {
+    "No diabetico": 0.9134996502681277,
+    "Diabetico": 0.6048229800815651
+   },
+   "recall_diab": 0.9650132025650698,
+   "precision_diab": 0.6048229800815651,
+   "marcados_diab": 0.7977649943417578,
+   "costo": 8.05450773293097,
+   "matriz": [
+    [
+     3918,
+     371
+    ],
+    [
+     6686,
+     10233
+    ]
+   ]
+  },
+  "5": {
+   "accuracy": 0.6643247831007167,
+   "recall_medio": 0.6643247831007166,
+   "recall": {
+    "No diabetico": 0.3621274990569596,
+    "Diabetico": 0.9665220671444738
+   },
+   "precision": {
+    "No diabetico": 0.9153754469606674,
+    "Diabetico": 0.6024216775407042
+   },
+   "recall_diab": 0.9665220671444738,
+   "precision_diab": 0.6024216775407042,
+   "marcados_diab": 0.8021972840437571,
+   "costo": 8.052621652206714,
+   "matriz": [
+    [
+     3840,
+     355
+    ],
+    [
+     6764,
+     10249
+    ]
+   ]
+  },
+  "3": {
+   "accuracy": 0.6340060354583176,
+   "recall_medio": 0.6340060354583176,
+   "recall": {
+    "No diabetico": 0.2929083364768012,
+    "Diabetico": 0.975103734439834
+   },
+   "precision": {
+    "No diabetico": 0.9216617210682493,
+    "Diabetico": 0.5796613970176029
+   },
+   "recall_diab": 0.975103734439834,
+   "precision_diab": 0.5796613970176029,
+   "marcados_diab": 0.8410976989815164,
+   "costo": 8.315729913240286,
+   "matriz": [
+    [
+     3106,
+     264
+    ],
+    [
+     7498,
+     10340
+    ]
+   ]
+  }
+ },
+ "tabla": {
+  "Arbol": {
+   "21": {
+    "accuracy": 0.6665880799698227,
+    "recall_medio": 0.6665880799698227,
+    "recall": {
+     "No diabetico": 0.36533383628819316,
+     "Diabetico": 0.9678423236514523
+    },
+    "precision": {
+     "No diabetico": 0.9190984578884934,
+     "Diabetico": 0.6039545695286295
+    },
+    "recall_diab": 0.9678423236514523,
+    "precision_diab": 0.6039545695286295,
+    "marcados_diab": 0.8012542436816296,
+    "costo": 7.954545454545454,
+    "matriz": [
+     [
+      3874,
+      341
+     ],
+     [
+      6730,
+      10263
+     ]
+    ]
+   },
+   "7": {
+    "accuracy": 0.667248208223312,
+    "recall_medio": 0.667248208223312,
+    "recall": {
+     "No diabetico": 0.36948321388155414,
+     "Diabetico": 0.9650132025650698
+    },
+    "precision": {
+     "No diabetico": 0.9134996502681277,
+     "Diabetico": 0.6048229800815651
+    },
+    "recall_diab": 0.9650132025650698,
+    "precision_diab": 0.6048229800815651,
+    "marcados_diab": 0.7977649943417578,
+    "costo": 8.05450773293097,
+    "matriz": [
+     [
+      3918,
+      371
+     ],
+     [
+      6686,
+      10233
+     ]
+    ]
+   },
+   "3": {
+    "accuracy": 0.6340060354583176,
+    "recall_medio": 0.6340060354583176,
+    "recall": {
+     "No diabetico": 0.2929083364768012,
+     "Diabetico": 0.975103734439834
+    },
+    "precision": {
+     "No diabetico": 0.9216617210682493,
+     "Diabetico": 0.5796613970176029
+    },
+    "recall_diab": 0.975103734439834,
+    "precision_diab": 0.5796613970176029,
+    "marcados_diab": 0.8410976989815164,
+    "costo": 8.315729913240286,
+    "matriz": [
+     [
+      3106,
+      264
+     ],
+     [
+      7498,
+      10340
+     ]
+    ]
+   }
+  },
+  "Naive Bayes": {
+   "21": {
+    "accuracy": 0.7320350811014712,
+    "recall_medio": 0.7320350811014711,
+    "recall": {
+     "No diabetico": 0.6261788004526594,
+     "Diabetico": 0.8378913617502829
+    },
+    "precision": {
+     "No diabetico": 0.7943533915540136,
+     "Diabetico": 0.6914935014398008
+    },
+    "recall_diab": 0.8378913617502829,
+    "precision_diab": 0.6914935014398008,
+    "marcados_diab": 0.6058562806488118,
+    "costo": 11.84364390795926,
+    "matriz": [
+     [
+      6640,
+      1719
+     ],
+     [
+      3964,
+      8885
+     ]
+    ]
+   },
+   "7": {
+    "accuracy": 0.7203413806110902,
+    "recall_medio": 0.7203413806110901,
+    "recall": {
+     "No diabetico": 0.5339494530365899,
+     "Diabetico": 0.9067333081855904
+    },
+    "precision": {
+     "No diabetico": 0.8513005563073222,
+     "Diabetico": 0.6605069725905063
+    },
+    "recall_diab": 0.9067333081855904,
+    "precision_diab": 0.6605069725905063,
+    "marcados_diab": 0.6863919275745002,
+    "costo": 9.323840060354582,
+    "matriz": [
+     [
+      5662,
+      989
+     ],
+     [
+      4942,
+      9615
+     ]
+    ]
+   },
+   "3": {
+    "accuracy": 0.6624387023764617,
+    "recall_medio": 0.6624387023764617,
+    "recall": {
+     "No diabetico": 0.3752357600905319,
+     "Diabetico": 0.9496416446623915
+    },
+    "precision": {
+     "No diabetico": 0.8816751606470197,
+     "Diabetico": 0.6031746031746031
+    },
+    "recall_diab": 0.9496416446623915,
+    "precision_diab": 0.6031746031746031,
+    "marcados_diab": 0.7872029422859298,
+    "costo": 8.765560165975105,
+    "matriz": [
+     [
+      3979,
+      534
+     ],
+     [
+      6625,
+      10070
+     ]
+    ]
+   }
+  },
+  "Random Forest": {
+   "21": {
+    "accuracy": 0.6396642776310826,
+    "recall_medio": 0.6396642776310826,
+    "recall": {
+     "No diabetico": 0.2946058091286307,
+     "Diabetico": 0.9847227461335345
+    },
+    "precision": {
+     "No diabetico": 0.9506999391357274,
+     "Diabetico": 0.582635866532753
+    },
+    "recall_diab": 0.9847227461335345,
+    "precision_diab": 0.582635866532753,
+    "marcados_diab": 0.8450584685024519,
+    "costo": 7.817804602036968,
+    "matriz": [
+     [
+      3124,
+      162
+     ],
+     [
+      7480,
+      10442
+     ]
+    ]
+   },
+   "7": {
+    "accuracy": 0.6601282534892493,
+    "recall_medio": 0.6601282534892493,
+    "recall": {
+     "No diabetico": 0.34515277253866467,
+     "Diabetico": 0.975103734439834
+    },
+    "precision": {
+     "No diabetico": 0.9327217125382263,
+     "Diabetico": 0.5982411478824347
+    },
+    "recall_diab": 0.975103734439834,
+    "precision_diab": 0.5982411478824347,
+    "marcados_diab": 0.8149754809505847,
+    "costo": 7.7932855526216525,
+    "matriz": [
+     [
+      3660,
+      264
+     ],
+     [
+      6944,
+      10340
+     ]
+    ]
+   },
+   "3": {
+    "accuracy": 0.6340060354583176,
+    "recall_medio": 0.6340060354583176,
+    "recall": {
+     "No diabetico": 0.2929083364768012,
+     "Diabetico": 0.975103734439834
+    },
+    "precision": {
+     "No diabetico": 0.9216617210682493,
+     "Diabetico": 0.5796613970176029
+    },
+    "recall_diab": 0.975103734439834,
+    "precision_diab": 0.5796613970176029,
+    "marcados_diab": 0.8410976989815164,
+    "costo": 8.315729913240286,
+    "matriz": [
+     [
+      3106,
+      264
+     ],
+     [
+      7498,
+      10340
+     ]
+    ]
+   }
+  },
+  "Regresion Logistica": {
+   "21": {
+    "accuracy": 0.6567333081855904,
+    "recall_medio": 0.6567333081855904,
+    "recall": {
+     "No diabetico": 0.3362881931346662,
+     "Diabetico": 0.9771784232365145
+    },
+    "precision": {
+     "No diabetico": 0.9364495798319328,
+     "Diabetico": 0.5955172413793104
+    },
+    "recall_diab": 0.9771784232365145,
+    "precision_diab": 0.5955172413793104,
+    "marcados_diab": 0.8204451150509242,
+    "costo": 7.7781969068276124,
+    "matriz": [
+     [
+      3566,
+      242
+     ],
+     [
+      7038,
+      10362
+     ]
+    ]
+   },
+   "7": {
+    "accuracy": 0.6496133534515277,
+    "recall_medio": 0.6496133534515277,
+    "recall": {
+     "No diabetico": 0.32138815541305166,
+     "Diabetico": 0.9778385514900038
+    },
+    "precision": {
+     "No diabetico": 0.9354927257754598,
+     "Diabetico": 0.5903216623968118
+    },
+    "recall_diab": 0.9778385514900038,
+    "precision_diab": 0.5903216623968118,
+    "marcados_diab": 0.828225198038476,
+    "costo": 7.894190871369295,
+    "matriz": [
+     [
+      3408,
+      235
+     ],
+     [
+      7196,
+      10369
+     ]
+    ]
+   },
+   "3": {
+    "accuracy": 0.6096284420973218,
+    "recall_medio": 0.6096284420973218,
+    "recall": {
+     "No diabetico": 0.23481705016974727,
+     "Diabetico": 0.9844398340248963
+    },
+    "precision": {
+     "No diabetico": 0.9378531073446328,
+     "Diabetico": 0.5626583301891878
+    },
+    "recall_diab": 0.9844398340248963,
+    "precision_diab": 0.5626583301891878,
+    "marcados_diab": 0.8748113919275745,
+    "costo": 8.429837797057713,
+    "matriz": [
+     [
+      2490,
+      165
+     ],
+     [
+      8114,
+      10439
+     ]
+    ]
+   }
+  }
+ },
+ "cv": {
+  "Regresion Logistica N=21": {
+   "costo": [
+    7.7573134572752505,
+    0.056483391904353926
+   ],
+   "accuracy": [
+    0.6562694205464087,
+    0.0024054019717797727
+   ],
+   "recall_medio": [
+    0.6562695058989155,
+    0.0023926673415271813
+   ],
+   "recall_diab": [
+    0.977932443245335,
+    0.0005585753136804043
+   ],
+   "precision_diab": [
+    0.5950982786790094,
+    0.0017475413126489736
+   ],
+   "marcados_diab": [
+    0.8216630327485056,
+    0.0023537342832844195
+   ]
+  },
+  "Random Forest N=7": {
+   "costo": [
+    7.855202120858311,
+    0.06227089250298568
+   ],
+   "accuracy": [
+    0.6593532369055607,
+    0.0032596095966410665
+   ],
+   "recall_medio": [
+    0.6593533892928124,
+    0.0032470451339562966
+   ],
+   "recall_diab": [
+    0.9739433504816034,
+    0.000968056530663697
+   ],
+   "precision_diab": [
+    0.5978228777983208,
+    0.0024539920153892176
+   ],
+   "marcados_diab": [
+    0.8145900916202009,
+    0.0037085045696045836
+   ]
+  },
+  "Random Forest N=21": {
+   "costo": [
+    7.800317004969085,
+    0.07361215910298266
+   ],
+   "accuracy": [
+    0.6417840537641997,
+    0.003057150449462384
+   ],
+   "recall_medio": [
+    0.6417841911103384,
+    0.003042452781488045
+   ],
+   "recall_diab": [
+    0.9841000539639275,
+    0.0011954765059121932
+   ],
+   "precision_diab": [
+    0.5841714563039764,
+    0.0021535822786313227
+   ],
+   "marcados_diab": [
+    0.8423159942294735,
+    0.003375846478929268
+   ]
+  }
+ },
+ "auc": {
+  "Diabetico": {
+   "Arbol": [
+    0.8063466782962484,
+    0.004195411368844271
+   ],
+   "Naive Bayes": [
+    0.7989918398107438,
+    0.0034256716949189353
+   ],
+   "Random Forest": [
+    0.8275934895108952,
+    0.004216237193216139
+   ],
+   "Regresion Logistica": [
+    0.8246159349870841,
+    0.004342939906645239
+   ]
+  }
+ },
+ "coef_original": {
+  "HighBP": 0.735,
+  "HighChol": 0.587,
+  "CholCheck": 1.363,
+  "BMI": 0.076,
+  "Smoker": -0.002,
+  "Stroke": 0.163,
+  "HeartDiseaseorAttack": 0.253,
+  "PhysActivity": -0.033,
+  "Fruits": -0.035,
+  "Veggies": -0.061,
+  "HvyAlcoholConsump": -0.749,
+  "AnyHealthcare": 0.06,
+  "NoDocbcCost": 0.019,
+  "GenHlth": 0.584,
+  "MentHlth": -0.004,
+  "PhysHlth": -0.008,
+  "DiffWalk": 0.113,
+  "Sex": 0.267,
+  "Age": 0.153,
+  "Education": -0.037,
+  "Income": -0.059
+ },
+ "coef_estandarizado": {
+  "HighBP": 0.364,
+  "HighChol": 0.293,
+  "CholCheck": 0.212,
+  "BMI": 0.538,
+  "Smoker": -0.001,
+  "Stroke": 0.039,
+  "HeartDiseaseorAttack": 0.09,
+  "PhysActivity": -0.015,
+  "Fruits": -0.017,
+  "Veggies": -0.025,
+  "HvyAlcoholConsump": -0.151,
+  "AnyHealthcare": 0.013,
+  "NoDocbcCost": 0.006,
+  "GenHlth": 0.65,
+  "MentHlth": -0.036,
+  "PhysHlth": -0.083,
+  "DiffWalk": 0.049,
+  "Sex": 0.133,
+  "Age": 0.435,
+  "Education": -0.038,
+  "Income": -0.128
+ },
+ "sin_BMI60": {
+  "filas_quitadas": 289,
+  "costo": [
+   7.764159715541898,
+   0.10959459755188194
+  ],
+  "accuracy": [
+   0.657812808684817,
+   0.004817055925213177
+  ],
+  "recall_medio": [
+   0.6582789798085014,
+   0.004814522921439859
+  ]
+ }
+}

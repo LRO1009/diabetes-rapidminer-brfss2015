@@ -1,0 +1,20 @@
+# Datos (se descargan de Kaggle)
+csv/
+*.csv
+*.rmhdf5table
+
+# Entregables y material de cátedra
+*.mp4
+*.pdf
+*.docx
+Video Final/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db

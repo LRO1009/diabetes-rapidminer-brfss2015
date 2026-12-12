@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.0.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.0.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="retrieve" compatibility="11.0.001" expanded="true" height="68" name="Retrieve diabetes_prep" width="90" x="112" y="136">
+        <parameter key="repository_entry" value="../../diabetes_prep"/>
+      </operator>
+      <operator activated="true" class="split_validation" compatibility="11.0.001" expanded="true" height="145" name="Validation" width="90" x="380" y="34">
+        <parameter key="create_complete_model" value="false"/>
+        <parameter key="split" value="relative"/>
+        <parameter key="split_ratio" value="0.7"/>
+        <parameter key="training_set_size" value="100"/>
+        <parameter key="test_set_size" value="-1"/>
+        <parameter key="sampling_type" value="stratified sampling"/>
+        <parameter key="use_local_random_seed" value="true"/>
+        <parameter key="local_random_seed" value="1992"/>
+        <process expanded="true">
+          <operator activated="true" class="metacost" compatibility="11.0.001" expanded="true" height="82" name="MetaCost" width="90" x="112" y="187">
+            <parameter key="cost_matrix" value="[0.0 100.0 50.0;20.0 0.0 5.0;10.0 30.0 0.0]"/>
+            <parameter key="use_subset_for_training" value="1.0"/>
+            <parameter key="iterations" value="5"/>
+            <parameter key="sampling_with_replacement" value="true"/>
+            <parameter key="use_local_random_seed" value="true"/>
+            <parameter key="local_random_seed" value="1992"/>
+            <process expanded="true">
+              <operator activated="true" class="polynomial_by_binomial_classification" compatibility="11.0.001" expanded="true" height="82" name="Polynomial by Binomial Classification" width="90" x="313" y="85">
+                <parameter key="classification_strategies" value="1 against all"/>
+                <parameter key="random_code_multiplicator" value="2.0"/>
+                <parameter key="use_local_random_seed" value="false"/>
+                <parameter key="local_random_seed" value="1992"/>
+                <process expanded="true">
+                  <operator activated="true" class="h2o:logistic_regression" compatibility="11.0.000" expanded="true" height="124" name="Logistic Regression" width="90" x="447" y="136">
+                    <parameter key="solver" value="AUTO"/>
+                    <parameter key="reproducible" value="false"/>
+                    <parameter key="maximum_number_of_threads" value="4"/>
+                    <parameter key="use_regularization" value="false"/>
+                    <parameter key="lambda_search" value="false"/>
+                    <parameter key="number_of_lambdas" value="0"/>
+                    <parameter key="lambda_min_ratio" value="0.0"/>
+                    <parameter key="early_stopping" value="true"/>
+                    <parameter key="stopping_rounds" value="3"/>
+                    <parameter key="stopping_tolerance" value="0.001"/>
+                    <parameter key="standardize" value="true"/>
+                    <parameter key="non-negative_coefficients" value="false"/>
+                    <parameter key="add_intercept" value="true"/>
+                    <parameter key="compute_p-values" value="true"/>
+                    <parameter key="remove_collinear_columns" value="true"/>
+                    <parameter key="missing_values_handling" value="MeanImputation"/>
+                    <parameter key="max_iterations" value="0"/>
+                    <parameter key="max_runtime_seconds" value="0"/>
+                  </operator>
+                  <connect from_port="training set" to_op="Logistic Regression" to_port="training set"/>
+                  <connect from_op="Logistic Regression" from_port="model" to_port="model"/>
+                  <portSpacing port="source_training set" spacing="0"/>
+                  <portSpacing port="sink_model" spacing="0"/>
+                </process>
+              </operator>
+              <connect from_port="training set" to_op="Polynomial by Binomial Classification" to_port="training set"/>
+              <connect from_op="Polynomial by Binomial Classification" from_port="model" to_port="model"/>
+              <portSpacing port="source_training set" spacing="0"/>
+              <portSpacing port="sink_model" spacing="0"/>
+            </process>
+          </operator>
+          <connect from_port="training" to_op="MetaCost" to_port="training set"/>
+          <connect from_op="MetaCost" from_port="model" to_port="model"/>
+          <portSpacing port="source_training" spacing="0"/>
+          <portSpacing port="sink_model" spacing="0"/>
+          <portSpacing port="sink_through 1" spacing="0"/>
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="11.0.001" expanded="true" height="82" name="Apply Model" width="90" x="45" y="34">
+            <list key="application_parameters"/>
+          </operator>
+          <operator activated="true" class="multiply" compatibility="11.0.001" expanded="true" height="103" name="Multiply" width="90" x="112" y="187"/>
+          <operator activated="true" class="performance_costs" compatibility="11.0.001" expanded="true" height="82" name="Performance (2)" width="90" x="313" y="187">
+            <parameter key="keep_exampleSet" value="false"/>
+            <parameter key="cost_matrix" value="[0.0 100.0 50.0;20.0 0.0 5.0;10.0 30.0 0.0]"/>
+            <enumeration key="class_order_definition"/>
+          </operator>
+          <operator activated="true" class="performance_classification" compatibility="11.0.001" expanded="true" height="82" name="Performance" width="90" x="313" y="34">
+            <parameter key="main_criterion" value="first"/>
+            <parameter key="accuracy" value="true"/>
+            <parameter key="classification_error" value="true"/>
+            <parameter key="kappa" value="false"/>
+            <parameter key="weighted_mean_recall" value="true"/>
+            <parameter key="weighted_mean_precision" value="false"/>
+            <parameter key="spearman_rho" value="false"/>
+            <parameter key="kendall_tau" value="false"/>
+            <parameter key="absolute_error" value="false"/>
+            <parameter key="relative_error" value="false"/>
+            <parameter key="relative_error_lenient" value="false"/>
+            <parameter key="relative_error_strict" value="false"/>
+            <parameter key="normalized_absolute_error" value="false"/>
+            <parameter key="root_mean_squared_error" value="false"/>
+            <parameter key="root_relative_squared_error" value="false"/>
+            <parameter key="squared_error" value="false"/>
+            <parameter key="correlation" value="false"/>
+            <parameter key="squared_correlation" value="false"/>
+            <parameter key="cross-entropy" value="false"/>
+            <parameter key="margin" value="false"/>
+            <parameter key="soft_margin_loss" value="false"/>
+            <parameter key="logistic_loss" value="false"/>
+            <parameter key="skip_undefined_labels" value="true"/>
+            <parameter key="use_example_weights" value="true"/>
+            <list key="class_weights"/>
+          </operator>
+          <connect from_port="model" to_op="Apply Model" to_port="model"/>
+          <connect from_port="test set" to_op="Apply Model" to_port="unlabelled data"/>
+          <connect from_op="Apply Model" from_port="labelled data" to_op="Multiply" to_port="input"/>
+          <connect from_op="Multiply" from_port="output 1" to_op="Performance" to_port="labelled data"/>
+          <connect from_op="Multiply" from_port="output 2" to_op="Performance (2)" to_port="example set"/>
+          <connect from_op="Performance (2)" from_port="performance" to_port="averagable 2"/>
+          <connect from_op="Performance" from_port="performance" to_port="averagable 1"/>
+          <portSpacing port="source_model" spacing="0"/>
+          <portSpacing port="source_test set" spacing="0"/>
+          <portSpacing port="source_through 1" spacing="0"/>
+          <portSpacing port="sink_averagable 1" spacing="0"/>
+          <portSpacing port="sink_averagable 2" spacing="0"/>
+          <portSpacing port="sink_averagable 3" spacing="0"/>
+        </process>
+      </operator>
+      <connect from_op="Retrieve diabetes_prep" from_port="output" to_op="Validation" to_port="training"/>
+      <connect from_op="Validation" from_port="model" to_port="result 1"/>
+      <connect from_op="Validation" from_port="averagable 1" to_port="result 2"/>
+      <connect from_op="Validation" from_port="averagable 2" to_port="result 3"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <portSpacing port="sink_result 4" spacing="0"/>
+    </process>
+  </operator>
+</process>
