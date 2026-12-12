@@ -1,6 +1,6 @@
 # ¿Habría salido mejor con otro dataset? (experimento en Python, 28-nov-2026)
 
-Experimento exploratorio. **No reemplaza ni modifica el trabajo entregable**, que está hecho en RapidMiner.
+Experimento exploratorio. **No forma parte del modelado oficial del proyecto**, que está hecho en RapidMiner.
 
 ## Respuesta corta
 **No.** Los tres datasets separan igual de bien a los diabéticos (AUC ≈ 0,82). Cambian los números de la tabla, no la capacidad del modelo. El binario desbalanceado es **más fácil de explicar**, no mejor.
@@ -65,13 +65,11 @@ Son distintos puntos de corte sobre una misma capacidad: para detectar más hay 
 - Sin BMI >= 60 no cambia nada apreciable en ninguno.
 - Árbol sin costos en binary: accuracy 86,3 %, pero detecta solo 16 % de los diabéticos. El problema del desbalance sigue.
 
-## Si hubiera que rehacer el trabajo
-Usar **binary** (no el 5050):
-- A favor: matriz 2×2, una sola curva ROC, sin la clase pre-diabética casi imposible, regresión logística sin envoltorio uno-contra-todos.
-- En contra: los pre-diabéticos quedan contados como "no diabéticos", discutible en un trabajo de tamizaje. Hay que declararlo.
-- No mejora la capacidad de detección. Si observan el informe o la defensa, lo que hay que corregir es la explicación y el dominio, no el dataset.
-- Consultar antes con las docentes: el avance se presentó con el 012.
-- Habría que rehacer el modelado en RapidMiner (lo exige la consigna). Estas cifras de Python no sirven como resultados.
+## Ventajas y desventajas del dataset binario
+Entre los dos binarios, el desbalanceado (**binary**) es preferible al 5050:
+- A favor: matriz 2×2, una sola curva ROC, sin la clase pre-diabética casi imposible de predecir y regresión logística sin envoltorio uno-contra-todos.
+- En contra: los pre-diabéticos quedan contados como «no diabéticos», algo discutible en un problema de tamizaje.
+- No mejora la capacidad de detección.
 
 ## Limitaciones del experimento
 Una sola corrida por configuración; pesos de atributos calculados antes de partir (igual que en el original); MetaCost reimplementado según el código publicado de RapidMiner.

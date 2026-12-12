@@ -87,9 +87,9 @@ python python/run_all.py
 
 `run_all.py` hace el análisis completo con el dataset de 3 clases: EDA, pesos de atributos, curva de error contra N, los 4 algoritmos con MetaCost en N = 21, 7 y 3, validación cruzada, ROC/AUC, coeficientes, árbol ilustrativo y la prueba sin BMI ≥ 60. Al terminar imprime un resumen en pantalla y deja las figuras y el archivo `resultados.json` en `Experimento_otros_datasets/referencia_3_clases/`.
 
-- **Tiempo:** en una PC de 8 núcleos tardó unos 7 minutos.
-- **Opciones:** `--todo` agrega los dos datasets binarios y su comparación (tarda bastante más); `--figuras` regenera las figuras de `Imagenes/`.
-- **Reproducibilidad:** todo usa semilla 1992. Al correrlo con scikit-learn 1.10 se obtuvo un `resultados.json` idéntico, valor por valor, al que está en el repositorio. El script reescribe esos archivos, así que con otras versiones de las bibliotecas `git status` puede mostrar diferencias pequeñas.
+- **Tiempo:** en una PC de 8 núcleos, unos 7 minutos; con `--todo --figuras`, unos 13 minutos.
+- **Opciones:** `--todo` agrega los dos datasets binarios y su comparación; `--figuras` regenera las figuras de `Imagenes/`.
+- **Reproducibilidad:** todo usa semilla 1992. Desde un clon nuevo, `python python/run_all.py --todo --figuras` (Windows, Python 3.12, scikit-learn 1.10) regeneró todos los resultados y figuras sin ningún cambio respecto de los publicados (`git status` limpio). Con otras versiones de las bibliotecas pueden aparecer diferencias pequeñas.
 - **Diferencias con RapidMiner:** la regresión logística da prácticamente lo mismo (costo en validación cruzada 7,769; AUC diabético 0,822). El árbol y el Random Forest difieren porque scikit-learn no implementa el mismo algoritmo: en Python el Random Forest queda apenas mejor (7,679 en validación cruzada). Por eso **las cifras oficiales son las de RapidMiner** y esta réplica sirve para verificar el método y para explorar.
 
 ### Opción B: RapidMiner (trabajo oficial)
